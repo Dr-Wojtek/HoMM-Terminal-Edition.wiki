@@ -90,13 +90,21 @@ The town renders every time a town command is issued, and as such it is "real-ti
 There are quite a few limitations of the game when comparing to the original game. Some mentions:
 
 You cannot trade artefacts between heroes, and defeating a hero will not yield their artefacts.
-A hero can have, for example, two sword artefacts simultaneously and receive an attack bonus for both of them
+
+A hero can have, for example, two sword artefacts simultaneously and receive an attack bonus for both of them.
+
 Only spells up to and including level 2 are available at time of writing.
+
 There are no skills such as Offense, Magic Resistance, Estates, Wisdom etc to learn for heroes. 
+
 Only four kingdoms are available: Tower, Castle, Rampart and Inferno
+
 The upgraded version of each unit is not available at the time of writing.
+
 A player starts with one hero and can only hire two more in total.
+
 No option to save or load a game
+
 There are no obelisks and no grail to be found, neither is there an "underground" map available.
 
 Movement on the map is done one step at a time. On the battlefield you can insert several steps at a time and then press enter.
@@ -104,7 +112,7 @@ Movement on the map is done one step at a time. On the battlefield you can inser
 ## Future updates
 Switching to storing kingdom specific information in a database.
 Adding more kingdoms
-Possibly adding music
+Possibly adding the original music
 An AI for controlling a hero, unlocking the possibility of a computer-controlled player
 Placing of loose piles of resources on the map
 And much else.
