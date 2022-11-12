@@ -43,5 +43,5 @@ See the top action bar for available commands when in town. You can build new st
 Capture all towns and defeat all enemy heroes to win.
 
 # CHEAT CODES
-Do you want to try out the game but it seems a hassle to make so many turns explore everything?
+Do you want to try out the game but it seems a hassle to make so many turns exploring everything?
 Enter the symbol "-" instead of a direction when in the movement state to gain 1000 movement points for that hero. Enter movement state again to use them as normal.
