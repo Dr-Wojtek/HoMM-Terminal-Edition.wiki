@@ -30,11 +30,11 @@ If a player conquers a town, they can enter it and recruit units from that kingd
 Each hero has a name, an operating player and attributes for the different skills; Attack, defense, knowledge and spell power.
 The hero also keeps their spellbook, if they have one (buy one in a mage guild if not) and a list of artefacts. The hero object also keeps track of movement points and the hero's army, and if they currently have a boat and are able to cross water.
 
-### * Unit
+### Unit
 The unit is a troop in a town or hero army, and is operated by such entity. They have names and attributes directly copied from the original game, such as Gremlin, Angel, Behemoth, Mage, Naga, etc. 
 The unit also keeps track of any spells currently affecting them and their location on the battlefield.
 
-### * Gameboard and Landscape
+### Gameboard and Landscape
 ![adventuremap](https://user-images.githubusercontent.com/99674687/201476929-e5e94ca2-a062-44cb-8ae5-136dc6cdc4ec.png)
 Above: Orrin, level 1, is moving between rogue enemy stacks of Serpent Flies and Archers, discovering the map as he goes. Artefact 'Boots of Speed' visible.
 
