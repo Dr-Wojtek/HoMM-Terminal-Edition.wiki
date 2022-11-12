@@ -38,7 +38,7 @@ For the town, the landscapes are filled with symbols to, when fully printed, dis
 ## Methods
 The game has 40 unique methods for the different needs of the users. Entities.py contains over 2200 lines of code. They will not be accounted for here, but for a few mentions:
 
-### * Map creation.
+### * Map creation
 The map is created from randomly generated landscapes, where the chance for mountains and water to spawn is lower.
 On the other hand, if mountain or water should spawn, the chance for adjacent tiles to also spawn as such is greatly improved.
 
