@@ -111,6 +111,7 @@ Movement on the map is done one step at a time. On the battlefield you can inser
 
 ## Future updates
 Switching to storing kingdom specific information in a database.
+
 Adding more kingdoms
 
 Possibly adding the original music
