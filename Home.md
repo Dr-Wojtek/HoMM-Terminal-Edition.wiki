@@ -8,11 +8,15 @@ The program consists of 3 .py files; main, entities and renderer.
 * Renderer runs rendering of the town view. There is also a map and battlefield renderer - these are not in renderer.py but in the third file 'entities.py'.
 * Entities contains everything else that is necessary for the game to run, including following objects:
 
-### * Player
+### Player
 The player object houses attributes for player name, kingdom, in-game resources such as gold and stone, daily resource increase from mines.
 It houses a list of heroes and towns belonging to this player as well as current day and week.
 
-### * Town
+### Town
+![castle town](https://user-images.githubusercontent.com/99674687/201476931-7348f4c6-416e-4aa1-9ff4-d25e9f65d2cc.png)
+
+Above: a view inside a Castle town as Player One: Red status bar for Player One, yellow highlights for Castle specific information.
+
 Every player starts with a town matching the players' chosen kingdom. There are several differences between towns depending on kingdom, such as highlight color, dwelling names, dwelling and unit cost and maximum Mage Guild level.
 Naturally, the units for purchase in each town are unique to that kingdom, as are the spells in the mage guild.
 Some attributes for the town object include currently operating player, available units for recruitment, built dwellings/structures, defending army, if such exists.
@@ -20,7 +24,9 @@ Currently available spells, future available spells. Kingdom color. Prices of bu
 
 If a player conquers a town, they can enter it and recruit units from that kingdom, build structures and do everything the former owner of the town could.
 
-### * Hero
+### Hero
+![view info](https://user-images.githubusercontent.com/99674687/201476932-2c71b669-b629-427f-8290-44a995d4be7b.png)
+
 Each hero has a name, an operating player and attributes for the different skills; Attack, defense, knowledge and spell power.
 The hero also keeps their spellbook, if they have one (buy one in a mage guild if not) and a list of artefacts. The hero object also keeps track of movement points and the hero's army, and if they currently have a boat and are able to cross water.
 
@@ -29,6 +35,9 @@ The unit is a troop in a town or hero army, and is operated by such entity. They
 The unit also keeps track of any spells currently affecting them and their location on the battlefield.
 
 ### * Gameboard and Landscape
+![adventuremap](https://user-images.githubusercontent.com/99674687/201476929-e5e94ca2-a062-44cb-8ae5-136dc6cdc4ec.png)
+Above: Orrin, level 1, is moving between rogue enemy stacks of Serpent Flies and Archers, discovering the map as he goes. Artefact 'Boots of Speed' visible.
+
 These two objects works in tandem to display either the map or the battlefield, or even the town.
 In short, a gameboard is a 2D-array of landscapes.
 For the map the landscapes are hills, plains, water, with resources and mines or rogue enemies and heroes etc.
@@ -38,7 +47,7 @@ For the town, the landscapes are filled with symbols to, when fully printed, dis
 ## Methods
 The game has 40 unique methods for the different needs of the users. Entities.py contains over 2200 lines of code. They will not be accounted for here, but for a few mentions:
 
-### * Map creation
+### Map creation
 The map is created from randomly generated landscapes, where the chance for mountains and water to spawn is lower.
 On the other hand, if mountain or water should spawn, the chance for adjacent tiles to also spawn as such is greatly improved.
 
@@ -49,8 +58,12 @@ If there are 2 players, they start somewhere in the top (or bottom).
 If there are 3 or 4 players, everyone gets a corner of the map.
 The map is then filled with more objects. Every player gets a full set of mines available to gain control of, 3 different artefacts to pickup, and rogue enemies, as well as experience stones, treasures and shrines of magic. The populator method makes sure no objects are placed on water or on top of a mountain. 
 
-### * The battlefield
-The battlefield is one of the most complex chain of methods.
+### The Battlefield
+![battlefield](https://user-images.githubusercontent.com/99674687/201476930-f7a524b6-6ac1-4cd9-9594-73f7eb3117b8.png)
+
+Above: The hero Zydar has attacked an enemy stack of Serpent Flies. Gog, a ranged unit, is choosing its target. A Serpent Fly affected by the spell Slow is seen in the bottom right. The "sp" attribute for the slowed Serpent Fly shows original speed since the unit is not active - when it reaches its turn, the sp number will be lower than its original, on behalf of the spell.
+
+The battlefield is one of the most complex chain of methods in the game.
 When two heroes or a hero and a rogue enemy, or a hero and a town with an army confronts each other, a battlefield is generated and the armies of the opposing sides placed on each side of the battlefield.
 Then the assault starts and each player controls a unit, one per turn. When all the units on either side of the battlefield are dead, the battle is over.
 
@@ -60,9 +73,9 @@ If the current unit is a ranged unit, they can make a ranged attack by typing co
 
 A melee unit will receive a retaliation after attack, if the attacked unit has not already retaliated this round.
 
-Both attack and defense damage is affected by controlling heroes, if any, attack and defense skill, and spell damage is affected by hero spell power.
+Both attack and defense damage is affected by controlling hero's (if any) attack and defense skill, and spell damage is affected by hero spell power.
 
-### * AI:
+### AI:
 If the enemy is a rogue enemy, that is an enemy not controlled by a human player, it will be controlled by an AI. The AI will effectively select a unit on your side as target, based on which unit who will receive the most damage. Ranged units are favored.
 For example, a stack of 30 units of Pikemen with total health of 300 hp will be chosen over a stack with 1 unit of Pikeman, since a blow to the 30 Pikemen will kill more units than a blow to 1 Pikeman.
 
