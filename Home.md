@@ -112,7 +112,11 @@ Movement on the map is done one step at a time. On the battlefield you can inser
 ## Future updates
 Switching to storing kingdom specific information in a database.
 Adding more kingdoms
+
 Possibly adding the original music
+
 An AI for controlling a hero, unlocking the possibility of a computer-controlled player
+
 Placing of loose piles of resources on the map
+
 And much else.
