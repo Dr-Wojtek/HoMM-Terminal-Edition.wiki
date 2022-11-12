@@ -13,8 +13,7 @@ The player object houses attributes for player name, kingdom, in-game resources 
 It houses a list of heroes and towns belonging to this player as well as current day and week.
 
 ### * Town
-Every player starts with a town matching the players' chosen kingdom. At the time of this writing the towns are rendered to look the same, since coding different renderings is quite time-consuming.
-However, there are several differences between towns depending on kingdom, such as highlight color, dwelling names, dwelling cost and maximum Mage Guild level.
+Every player starts with a town matching the players' chosen kingdom. There are several differences between towns depending on kingdom, such as highlight color, dwelling names, dwelling and unit cost and maximum Mage Guild level.
 Naturally, the units for purchase in each town are unique to that kingdom, as are the spells in the mage guild.
 Some attributes for the town object include currently operating player, available units for recruitment, built dwellings/structures, defending army, if such exists.
 Currently available spells, future available spells. Kingdom color. Prices of buildings.
@@ -37,4 +36,62 @@ For a battlefield the landscapes are void of such objects, instead they are used
 For the town, the landscapes are filled with symbols to, when fully printed, display the entire current state of the town.
 
 ## Methods
-The game has 40 unique methods for the different needs of the users. Entities.py contains over 2200 lines of code.
+The game has 40 unique methods for the different needs of the users. Entities.py contains over 2200 lines of code. They will not be accounted for here, but for a few mentions:
+
+### * Map creation.
+The map is created from randomly generated landscapes, where the chance for mountains and water to spawn is lower.
+On the other hand, if mountain or water should spawn, the chance for adjacent tiles to also spawn as such is greatly improved.
+
+After the map has been generated a new method looks for tiles of water and mountains that ended up lonely and change them to another, passable landscape. The result is a map with mountain ridges and rivers of water, or at least, more resemblance of such.
+
+Then, according to current number of players, each player is randomly placed on the map. Hero and town are placed on the same tile.
+If there are 2 players, they start somewhere in the top (or bottom).
+If there are 3 or 4 players, everyone gets a corner of the map.
+The map is then filled with more objects. Every player gets a full set of mines available to gain control of, 3 different artefacts to pickup, and rogue enemies, as well as experience stones, treasures and shrines of magic. The populator method makes sure no objects are placed on water or on top of a mountain. 
+
+### * The battlefield
+The battlefield is one of the most complex chain of methods.
+When two heroes or a hero and a rogue enemy, or a hero and a town with an army confronts each other, a battlefield is generated and the armies of the opposing sides placed on each side of the battlefield.
+Then the assault starts and each player controls a unit, one per turn. When all the units on either side of the battlefield are dead, the battle is over.
+
+If the hero has a spellbook they can throw a spell. The spell could be direct damage or effect the attributes of own or enemy troops. If it is an effect spell, the targeted unit will receive a status bar, green or red depending on positive or negative effect, with the title of the spell affecting them. More than one spell can affect a unit, however only one can be displayed at a time.
+
+If the current unit is a ranged unit, they can make a ranged attack by typing command "r" and typing the first 5 letters, or the full name, of targeted unit.
+
+A melee unit will receive a retaliation after attack, if the attacked unit has not already retaliated this round.
+
+Both attack and defense damage is affected by controlling heroes, if any, attack and defense skill, and spell damage is affected by hero spell power.
+
+### * AI:
+If the enemy is a rogue enemy, that is an enemy not controlled by a human player, it will be controlled by an AI. The AI will effectively select a unit on your side as target, based on which unit who will receive the most damage. Ranged units are favored.
+For example, a stack of 30 units of Pikemen with total health of 300 hp will be chosen over a stack with 1 unit of Pikeman, since a blow to the 30 Pikemen will kill more units than a blow to 1 Pikeman.
+
+After a target is chosen the AI will shoot it if controlling a ranged unit, or move towards it, as far as possible. The AI will find a way on its own, and can sidestep own or enemy units in order to reach its target, with very few exceptions.
+Such an exception can be the AI unit being at the edge of the battlefield, the target also at the edge, and a blocking unit, making the AI go out-of-bounds of the battlefield array when trying to move around the obstacle. However steps have been taken to avoid this and it has never been encountered at the time of writing.
+
+### Town rendering
+The town renders every time a town command is issued, and as such it is "real-time". You can build a new structure and have it appear in front of your eyes without leaving and entering the town. At the time of this writing the towns are rendered to look the same, since coding different renderings is quite time-consuming. What differs is colouring and names of the dwelling.
+
+
+## Limitations
+There are quite a few limitations of the game when comparing to the original game. Some mentions:
+
+You cannot trade artefacts between heroes, and defeating a hero will not yield their artefacts.
+A hero can have, for example, two sword artefacts simultaneously and receive an attack bonus for both of them
+Only spells up to and including level 2 are available at time of writing.
+There are no skills such as Offense, Magic Resistance, Estates, Wisdom etc to learn for heroes. 
+Only four kingdoms are available: Tower, Castle, Rampart and Inferno
+The upgraded version of each unit is not available at the time of writing.
+A player starts with one hero and can only hire two more in total.
+No option to save or load a game
+There are no obelisks and no grail to be found, neither is there an "underground" map available.
+
+Movement on the map is done one step at a time. On the battlefield you can insert several steps at a time and then press enter.
+
+## Future updates
+Switching to storing kingdom specific information in a database.
+Adding more kingdoms
+Possibly adding music
+An AI for controlling a hero, unlocking the possibility of a computer-controlled player
+Placing of loose piles of resources on the map
+And much else.
